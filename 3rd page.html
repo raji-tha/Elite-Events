@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Euphoria Events</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background-image: url('file:///C:/24FE5A4401/3rd%20page.webp'); /* Use correct relative path */
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .container {
+      font-size: 24px;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: fixed;
+    }
+
+    .shiny-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 600;
+      background: linear-gradient(
+        90deg,
+        lightgreen 0%,
+        #ff69b4 40%,
+        lightgreen 60%,
+        #ff69b4 100%
+      );
+      background-size: 200% auto;
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 5.5s infinite;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    @keyframes shine {
+        to {
+        background-position: 200% center;
+      }
+    }
+
+    .events {
+      position: absolute;
+      left: 60px;
+      top: 40%;
+      transform: translateY(-50%);
+      text-align: left;
+      color: white;
+    }
+
+    .service-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .service-button {
+      padding: 12px 20px;
+      font-size: 16px;
+      font-family: 'Poppins', sans-serif;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: forestgreen;
+      border: 2px solid deeppink;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .service-button:hover {
+      background-color: deeppink;
+      color: forestgreen;
+    }
+
+    .service-button.active {
+      background-color: hotpink;
+      color: forestgreen;
+      box-shadow: 0 0 10px rgba(255, 105, 180, 0.6);
+    }
+
+    .next-button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      font-family: 'Poppins', sans-serif;
+      background-color: indigo;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .next-button:hover {
+      background-color: hotpink;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 class="shiny-text">E U P H O R I A</h2>
+    <h3 class="shiny-text">Turn your dream into</h3>
+    <h3 class="shiny-text">a reality</h3>
+  </div>
+
+  <div class="events">
+    <div class="service-buttons">
+      <button class="service-button" data-value="wedding">Wedding</button>
+      <button class="service-button" data-value="birthday">Birthday Celebrations</button>
+      <button class="service-button" data-value="anniversary">Anniversary Celebrations</button>
+      <button class="service-button" data-value="festive">Festive & Family Gatherings</button>
+    </div>
+    <button class="next-button" onclick="showDetails()">Next</button>
+  </div>
+
+  <script>
+    let selectedService = null;
+
+    const serviceButtons = document.querySelectorAll('.service-button');
+    serviceButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        // Remove active class from all buttons
+        serviceButtons.forEach(btn => btn.classList.remove('active'));
+        // Add active to the clicked one
+        button.classList.add('active');
+        selectedService = button.getAttribute('data-value');
+      });
+    });
+
+    function showDetails() {
+      if (!selectedService) {
+        alert("Please select a service.");
+        return;
+      }
+
+      switch (selectedService) {
+        case 'wedding':
+          window.location.href = "wedding.html";
+          break;
+        case 'birthday':
+          window.location.href = "birthday.html";
+          break;
+        case 'anniversary':
+          window.location.href = "anniversary.html";
+          break;
+        case 'festive':
+        window.location.href = "festive.html";
+          break;
+      }
+    }
+  </script>
+</body>
+</html>
+
+
